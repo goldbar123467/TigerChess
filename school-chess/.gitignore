@@ -1,0 +1,21 @@
+node_modules/
+dist/
+public/engine/
+test-results/
+playwright-report/
+screenshots/tmp/
+*.log
+.DS_Store
+.vite/
+
+# Personal Claude Code settings (Impeccable hooks); never commit
+.claude/settings.local.json
+
+# Impeccable working files
+.impeccable/questions/
+.impeccable/tmp/
+*.tsbuildinfo
+
+# Design skills and Impeccable's working files: development tools, not part of the site
+.claude/
+.impeccable/

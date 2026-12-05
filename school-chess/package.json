@@ -1,0 +1,58 @@
+{
+  "name": "imsa-west-chess",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IMSA West Chess: a private, school-only chess site. Play the computer, play a friend, run double-elimination tournaments.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "engine": "node scripts/copy-engine.mjs",
+    "predev": "node scripts/copy-engine.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copy-engine.mjs",
+    "build": "npm run typecheck && npm run lint && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "depcruise src --config .dependency-cruiser.cjs",
+    "test": "vitest run",
+    "e2e": "playwright test --trace off",
+    "check": "npm run typecheck && npm run lint && npm run test && vite build",
+    "contrast": "node scripts/contrast.mjs"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
+    "@lichess-org/chessground": "^10.5.0",
+    "@lichess-org/pgn-viewer": "^2.7.3",
+    "brackets-manager": "^1.11.1",
+    "brackets-model": "^1.7.0",
+    "brackets-viewer": "^1.9.1",
+    "chessops": "^0.15.2",
+    "events": "^3.3.0",
+    "lucide-react": "^1.88.0",
+    "radix-ui": "^1.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "dependency-cruiser": "^18.9.0",
+    "stockfish": "^19.0.1",
+    "typescript": "6.0.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}
