@@ -1,18 +1,23 @@
-/* Board look: the puzzle-book diagram. Heavy ink frame, coordinates in the margin.
-   Highlights: orange last move, navy selection and dots, red check.
+/* Board look: periwinkle-blue squares from the school logo in a glowing frame, coordinates
+   in the margin. Highlights: orange last move, logo-blue selection, navy dots, red check.
    SPDX-License-Identifier: GPL-3.0-or-later */
 
 .diagram {
   --margin: 26px;
+  --frame-width: 3px;
   position: relative;
   padding: 0 0 var(--margin) var(--margin);
   width: 100%;
   box-sizing: border-box;
 }
 .diagram-frame {
-  border: var(--frame-width, 6px) solid var(--ink);
-  border-radius: 2px;
-  background: var(--paper);
+  border: var(--frame-width, 3px) solid #2b3a6e;
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px rgb(149 171 214 / 0.18),
+    0 28px 70px -28px rgb(23 71 201 / 0.95),
+    0 0 60px -20px rgb(255 108 14 / 0.22);
 }
 .diagram .cg-wrap {
   width: 100%;
@@ -24,11 +29,14 @@
   box-sizing: border-box;
 }
 
-/* School theme: our own blue squares. */
+/* Rounded squares' corners without clipping: the coordinates live outside the frame. */
+.diagram cg-board { border-radius: 5px; }
+
+/* School theme: the logo's periwinkle, light #DCE4F6 and dark #8399D2. */
 .board-school cg-board {
   background-size: cover;
-  background-color: #dce8f5;
-  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4IDgiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+PHJlY3Qgd2lkdGg9IjgiIGhlaWdodD0iOCIgZmlsbD0iI0RDRThGNSIvPjxnIGZpbGw9IiM3QTlDQzYiPjxyZWN0IHg9IjEiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIzIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjciIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIwIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMiIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjMiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI1IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNyIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjAiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjUiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI3IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMCIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI0IiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNiIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIzIiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNSIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjciIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIwIiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMiIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2IiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PC9nPjwvc3ZnPg==');
+  background-color: #dce4f6;
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4IDgiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+PHJlY3Qgd2lkdGg9IjgiIGhlaWdodD0iOCIgZmlsbD0iI0RDRTRGNiIvPjxnIGZpbGw9IiM4Mzk5RDIiPjxyZWN0IHg9IjEiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIzIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjciIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIwIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMiIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjMiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI1IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNyIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjAiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjUiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI3IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMCIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI0IiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNiIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIzIiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNSIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjciIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIwIiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMiIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2IiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PC9nPjwvc3ZnPg==');
 }
 
 /* Classic theme: chessground's brown squares, scoped so pgn-viewer's global cg-board rule can't win. */
@@ -39,34 +47,34 @@
 }
 
 /* Highlights for both themes. */
-.diagram cg-board square.last-move { background-color: rgb(242 140 40 / 0.5); }
-.diagram cg-board square.selected { background-color: rgb(14 42 82 / 0.35); }
+.diagram cg-board square.last-move { background-color: rgb(255 108 14 / 0.45); }
+.diagram cg-board square.selected { background-color: rgb(0 51 161 / 0.45); }
 .diagram cg-board square.move-dest {
-  background: radial-gradient(rgb(14 42 82 / 0.55) 21%, rgb(14 42 82 / 0.55) 0, transparent 0, transparent 0);
+  background: radial-gradient(rgb(6 10 23 / 0.5) 21%, rgb(6 10 23 / 0.5) 0, transparent 0, transparent 0);
 }
 .diagram cg-board square.oc.move-dest {
-  background: radial-gradient(transparent 0%, transparent 78%, rgb(14 42 82 / 0.45) 78%);
+  background: radial-gradient(transparent 0%, transparent 78%, rgb(6 10 23 / 0.45) 78%);
 }
 .diagram cg-board square.move-dest:hover,
-.diagram cg-board square.move-dest.hover { background: rgb(14 42 82 / 0.25); }
+.diagram cg-board square.move-dest.hover { background: rgb(0 51 161 / 0.3); }
 .diagram cg-board square.check {
   background: radial-gradient(ellipse at center, rgb(220 0 0) 0%, rgb(200 0 0) 25%, rgb(169 0 0 / 0) 89%, rgb(158 0 0 / 0) 100%);
 }
-.diagram cg-board square.cursor { box-shadow: inset 0 0 0 4px var(--orange), inset 0 0 0 6px var(--ink); }
+.diagram cg-board square.cursor { box-shadow: inset 0 0 0 4px var(--primary), inset 0 0 0 6px var(--background); }
 
-/* Coordinates outside the frame, in the margin, in ink. */
+/* Coordinates outside the frame, in the margin, in the muted text color. */
 .diagram .cg-wrap coords {
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 700;
   opacity: 1;
-  color: var(--ink) !important;
+  color: var(--muted-foreground) !important;
   text-shadow: none;
 }
-.diagram .cg-wrap coords coord { color: var(--ink) !important; }
+.diagram .cg-wrap coords coord { color: var(--muted-foreground) !important; }
 .diagram .cg-wrap coords.ranks,
 .diagram .cg-wrap coords.ranks.left {
-  left: calc(-1 * (var(--margin) + var(--frame-width, 6px)));
+  left: calc(-1 * (var(--margin) + var(--frame-width, 3px)));
   top: 0;
   width: 18px;
   height: 100%;
@@ -76,7 +84,7 @@
 .diagram .cg-wrap coords.ranks coord { transform: none; flex: 0 0 auto; display: flex; align-items: center; height: 12.5%; }
 .diagram .cg-wrap coords.files {
   left: 0;
-  bottom: calc(-1 * (var(--margin) + var(--frame-width, 6px)));
+  bottom: calc(-1 * (var(--margin) + var(--frame-width, 3px)));
   height: 20px;
   width: 100%;
   text-transform: lowercase;
@@ -87,7 +95,7 @@
 .diagram .cg-wrap svg.cg-shapes { opacity: 0.9; }
 
 /* Small boards (cards, review lists) */
-.diagram.small { --margin: 0px; --frame-width: 3px; }
+.diagram.small { --margin: 0px; --frame-width: 2px; }
 .diagram.small .cg-wrap coords { display: none; }
 
 @media (prefers-reduced-motion: reduce) {

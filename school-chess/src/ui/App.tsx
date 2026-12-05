@@ -100,7 +100,7 @@ function Shell() {
 
   useEffect(() => {
     document.title = `${TITLES[route.name] ?? 'IMSA West Chess'} · IMSA West Chess`;
-    if (route.name !== 'game') window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
   }, [route.name, 'id' in route ? route.id : '']);
 
   if (route.name === 'projector')

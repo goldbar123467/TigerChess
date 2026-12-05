@@ -36,6 +36,10 @@ export function About() {
           </a>
           .
         </p>
+        <p>
+          The school logo belongs to Indiana Math and Science Academy West and is used with the school&apos;s permission. It
+          is not covered by the GPL.
+        </p>
       </section>
 
       <section className="stack" aria-labelledby="about-credits">

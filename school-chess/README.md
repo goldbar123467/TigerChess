@@ -5,7 +5,13 @@ Chromebooks. Play the computer, play a friend, and run double-elimination tourna
 It runs entirely in the browser: no accounts, no server, and nothing a student does
 leaves the computer.
 
-Free software under **GPL-3.0-or-later** (see `LICENSE`).
+Free software under **GPL-3.0-or-later** (see `LICENSE`). The school logo is the
+exception: it belongs to Indiana Math and Science Academy West and is not covered by the
+GPL (see `THIRD_PARTY.md`).
+
+The look is a dark theme built from the logo's blue, periwinkle and orange, in shadcn/ui's
+token style with a few soft "web3" glows (DESIGN.md). Boards stay light so the pieces are
+easy to see.
 
 ## What it does
 

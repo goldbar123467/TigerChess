@@ -96,7 +96,7 @@ export function Board(props: BoardProps) {
         visible: true,
         autoShapes: shapes,
         brushes: {
-          hint: { key: 'h', color: '#F28C28', opacity: 0.95, lineWidth: 14 },
+          hint: { key: 'h', color: '#FF6C0E', opacity: 0.95, lineWidth: 14 },
         } as unknown as NonNullable<Config['drawable']>['brushes'],
       },
     };

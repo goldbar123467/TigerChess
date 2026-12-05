@@ -13,12 +13,15 @@ import { Confirm, Dialog } from '../components/kit';
 import { useServices, useSettings } from '../context';
 import { href, navigate } from '../router';
 
+/** Height of the sticky site header (.app-header min-height in app.css). */
+const HEADER = 64;
+
 function useBoardSize(): number {
   const read = () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    if (w >= 960) return Math.max(280, Math.min(h - 56 - 40 - 72 - 40, w - 380 - 48 - 32 - 30, 820));
-    return Math.max(240, Math.min(w - 32 - 30, h - 56 - 290, 760));
+    if (w >= 960) return Math.max(280, Math.min(h - HEADER - 40 - 72 - 40, w - 380 - 48 - 32 - 30, 820));
+    return Math.max(240, Math.min(w - 32 - 30, h - HEADER - 290, 760));
   };
   const [size, setSize] = useState(read);
   useEffect(() => {

@@ -205,7 +205,7 @@ export function PlayerSelect(props: {
       <button
         type="button"
         className="list-row"
-        style={{ border: '2px solid var(--rule-strong)' }}
+        style={{ border: '1px solid var(--input)' }}
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-labelledby={`${props.id}-label ${props.id}-value`}

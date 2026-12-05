@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { Bot, ChevronRight, Trophy, Users } from 'lucide-react';
 import { GameRow } from '../components/games';
-import { Avatar } from '../components/icons';
+import { Avatar, BrandMark } from '../components/icons';
 import { PlayerPickerButton } from '../components/players';
 import { useCurrentPlayer, useLive, useServices } from '../context';
 import { href } from '../router';
@@ -16,12 +16,20 @@ export function Home() {
   return (
     <div className="home">
       <section aria-labelledby="home-title">
-        <h1 id="home-title" className="display">
-          Ready for a game{current ? `, ${current.profile.name}` : ''}?
-        </h1>
+        <div className="hero">
+          <BrandMark size="lg" label="Indiana Math and Science Academy West" />
+          <div>
+            <p className="eyebrow">IMSA West · Chess club</p>
+            <h1 id="home-title" className="display">
+              Ready for a game{current ? `, ${current.profile.name}` : ''}?
+            </h1>
+          </div>
+        </div>
         <div className="choices">
           <a className="choice choice-primary" href={href('/play/computer')}>
-            <Bot aria-hidden="true" />
+            <span className="choice-icon">
+              <Bot aria-hidden="true" />
+            </span>
             <span>
               <span className="choice-title" style={{ display: 'block' }}>
                 Play the Computer
@@ -30,10 +38,12 @@ export function Home() {
                 Eight levels, from Wanderer to King. Take backs and hints are on.
               </span>
             </span>
-            <ChevronRight aria-hidden="true" />
+            <ChevronRight className="choice-arrow" aria-hidden="true" />
           </a>
           <a className="choice" href={href('/play/friend')}>
-            <Users aria-hidden="true" />
+            <span className="choice-icon">
+              <Users aria-hidden="true" />
+            </span>
             <span>
               <span className="choice-title" style={{ display: 'block' }}>
                 Play a Friend
@@ -42,10 +52,12 @@ export function Home() {
                 Share this computer, or play from two tabs.
               </span>
             </span>
-            <ChevronRight aria-hidden="true" />
+            <ChevronRight className="choice-arrow" aria-hidden="true" />
           </a>
           <a className="choice" href={href('/tournaments')}>
-            <Trophy aria-hidden="true" />
+            <span className="choice-icon">
+              <Trophy aria-hidden="true" />
+            </span>
             <span>
               <span className="choice-title" style={{ display: 'block' }}>
                 Tournaments
@@ -54,7 +66,7 @@ export function Home() {
                 Double elimination brackets for the club, 3 to 64 players.
               </span>
             </span>
-            <ChevronRight aria-hidden="true" />
+            <ChevronRight className="choice-arrow" aria-hidden="true" />
           </a>
         </div>
       </section>

@@ -10,23 +10,26 @@ import { Choice, Confirm, ErrorText, SampleTag, Switch } from '../components/kit
 import { useSettings } from '../context';
 
 const COLORS: { token: string; value: string; use: string; ratio: string }[] = [
-  { token: '--ink', value: '#0E2A52', use: 'Text, header, frames, focus ring', ratio: '13.9:1' },
-  { token: '--ink-muted', value: '#4A5B73', use: 'Secondary text', ratio: '6.7:1' },
-  { token: '--blue', value: '#1F5FAE', use: 'Links, selected tabs', ratio: '6.2:1' },
-  { token: '--blue-tint', value: '#D6E4F5', use: 'Selected rows', ratio: 'ink on it 11.1:1' },
-  { token: '--orange', value: '#F28C28', use: 'One primary button per view; last move', ratio: 'navy on it 5.8:1' },
-  { token: '--orange-ink', value: '#B54E00', use: 'Orange text on paper', ratio: '5.0:1' },
-  { token: '--paper', value: '#FBFCFE', use: 'Page', ratio: '–' },
-  { token: '--panel', value: '#EEF3FA', use: 'Panels, table heads', ratio: 'ink 12.8:1' },
-  { token: '--rule', value: '#C9D5E6', use: 'Dividers (decorative)', ratio: '–' },
-  { token: '--rule-strong', value: '#6B7F99', use: 'Control borders', ratio: '4.0:1' },
-  { token: '--success', value: '#1E7A46', use: 'Won, finished', ratio: '5.2:1' },
-  { token: '--danger', value: '#B3261E', use: 'Low time, destructive', ratio: '6.4:1' },
+  { token: '--logo-blue', value: '#0033A1', use: 'Selected fills, running clock, glows', ratio: 'white on it 10.6:1' },
+  { token: '--logo-periwinkle', value: '#95ABD6', use: 'Accent: selected edges, eyebrows', ratio: '8.5:1' },
+  { token: '--logo-orange', value: '#FF6C0E', use: 'Primary button, focus ring, last move', ratio: '7.0:1; dark text on it 7.0:1' },
+  { token: '--background', value: '#060A17', use: 'Page', ratio: '–' },
+  { token: '--card', value: '#0C1224', use: 'Cards, panels, moves', ratio: 'text 16.5:1' },
+  { token: '--card-raised', value: '#111933', use: 'Dialogs, active tab', ratio: 'text 15.3:1' },
+  { token: '--muted', value: '#141C36', use: 'Tracks, muted fills', ratio: 'muted text 6.5:1' },
+  { token: '--foreground', value: '#EDF1FB', use: 'Text', ratio: '17.5:1' },
+  { token: '--muted-foreground', value: '#93A0C4', use: 'Secondary text, coordinates', ratio: '7.6:1' },
+  { token: '--link', value: '#B4C6F2', use: 'Links', ratio: '11.6:1' },
+  { token: '--border', value: '#1D2747', use: 'Dividers, card edges (decorative)', ratio: '–' },
+  { token: '--input', value: '#5464A0', use: 'Control borders', ratio: '3.5:1' },
+  { token: '--success', value: '#4ADE80', use: 'Won, finished', ratio: '10.7:1' },
+  { token: '--destructive', value: '#FF6B6B', use: 'Errors, check', ratio: '7.1:1' },
+  { token: '--destructive-solid', value: '#D92D2D', use: 'Low time, delete', ratio: 'white on it 4.8:1' },
 ];
 
 const TYPE: { name: string; size: string; sample: string; style: CSSProperties }[] = [
-  { name: 'Display', size: '40/48 · 800', sample: 'Ready for a game?', style: { fontSize: 'var(--fs-display)', fontWeight: 800, lineHeight: 1.2 } },
-  { name: 'H1', size: '30/38 · 700', sample: 'Fall Club Night', style: { fontSize: 'var(--fs-h1)', fontWeight: 700 } },
+  { name: 'Display', size: '44/49 · 800', sample: 'Ready for a game?', style: { fontSize: 'var(--fs-display)', fontWeight: 800, lineHeight: 1.12, letterSpacing: '-0.03em' } },
+  { name: 'H1', size: '30/38 · 800', sample: 'Fall Club Night', style: { fontSize: 'var(--fs-h1)', fontWeight: 800, letterSpacing: '-0.02em' } },
   { name: 'H2', size: '22/30 · 700', sample: 'Ready to play', style: { fontSize: 'var(--fs-h2)', fontWeight: 700 } },
   { name: 'Caption', size: '24/32 · 700', sample: 'White to move', style: { fontSize: 'var(--fs-caption)', fontWeight: 700 } },
   { name: 'Body', size: '17/26 · 400', sample: 'Pick your name before you play.', style: { fontSize: 'var(--fs-body)' } },
@@ -69,7 +72,7 @@ export function Styleguide() {
       <div className="page-head">
         <div>
           <h1>Style guide</h1>
-          <p className="muted">"The puzzle-book diagram": navy ink, an orange highlighter, plain words. See DESIGN.md.</p>
+          <p className="muted">"Night club": the school logo's blue, periwinkle and orange on a dark page, in shadcn's token style. See DESIGN.md.</p>
         </div>
       </div>
 

@@ -42,7 +42,7 @@ export function Projector({ id }: { id: string }) {
         <h1>{t.name}</h1>
         {view.champion && (
           <span className="row" style={{ fontSize: '1.75rem', fontWeight: 800 }}>
-            <Trophy size={36} aria-hidden="true" style={{ color: 'var(--orange)' }} />
+            <Trophy size={36} aria-hidden="true" style={{ color: 'var(--primary)' }} />
             Champion: {view.champion.name}
           </span>
         )}
@@ -62,7 +62,7 @@ export function Projector({ id }: { id: string }) {
           <span className="nx">Waiting for results…</span>
         ) : (
           <>
-            <strong style={{ color: 'var(--orange-ink)' }}>Next up</strong>
+            <strong style={{ color: 'var(--primary)' }}>Next up</strong>
             {next.map((m) => (
               <span key={m.key}>
                 <span className="small muted" style={{ display: 'block' }}>

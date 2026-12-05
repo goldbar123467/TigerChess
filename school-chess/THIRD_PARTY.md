@@ -47,6 +47,15 @@ every SVG: no scripts and no external references.
 | Classic (brown) board | from `@lichess-org/chessground/assets/chessground.brown.css` | GPL-3.0-or-later (part of chessground) | chessground authors |
 | School (blue) board | our own CSS/SVG in `src/ui/theme/board.css` | GPL-3.0-or-later | IMSA West Chess |
 
+## School logo
+
+| Asset | Files | License | Attribution |
+|---|---|---|---|
+| IMSA West logo | `src/ui/assets/imsa-west-logo.webp` (384px), `src/ui/assets/imsa-west-logo-sm.webp` (192px), `public/favicon.png`, `public/apple-touch-icon.png` | **Not GPL.** The school's trademark, used with the school's permission. | © Indiana Math and Science Academy West. Supplied by the club's teacher; we only cut it to a circle (transparent corners) and resized it. |
+
+The GPL covers this project's code and its other assets, not the logo. Anyone who reuses
+the code for another school must replace these four files with their own logo.
+
 **Rejected from lila's `COPYING.md`, on purpose:**
 
 - `public/images/board/*` (board textures): AGPL-3.0-or-later.

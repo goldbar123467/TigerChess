@@ -22,6 +22,8 @@ import {
 } from 'lucide-react';
 import type { PlayerRef } from '../../domain/game/types';
 import type { PlayerIcon } from '../../domain/players';
+import logoLarge from '../assets/imsa-west-logo.webp';
+import logoSmall from '../assets/imsa-west-logo-sm.webp';
 
 export const ICONS: Record<PlayerIcon, LucideIcon> = {
   cat: Cat,
@@ -74,13 +76,8 @@ export function RefAvatar({ player, size }: { player: PlayerRef; size?: 'sm' | '
   return player.kind === 'bot' ? <Avatar bot {...(size ? { size } : {})} /> : <Avatar icon={player.icon} {...(size ? { size } : {})} />;
 }
 
-export function BrandMark() {
-  return (
-    <svg className="brand-mark" viewBox="0 0 4 4" aria-hidden="true" shapeRendering="crispEdges">
-      <rect width="4" height="4" fill="#fff" />
-      <rect width="2" height="2" fill="#F28C28" />
-      <rect x="2" y="2" width="2" height="2" fill="#F28C28" />
-      <rect width="4" height="4" fill="none" stroke="#fff" strokeWidth="0.5" />
-    </svg>
-  );
+/** The school's logo. Decorative wherever the school's name is written next to it. */
+export function BrandMark({ size = 'sm', label }: { size?: 'sm' | 'lg'; label?: string }) {
+  const src = size === 'lg' ? logoLarge : logoSmall;
+  return <img className={`brand-mark${size === 'lg' ? ' lg' : ''}`} src={src} alt={label ?? ''} width={size === 'lg' ? 96 : 36} height={size === 'lg' ? 96 : 36} decoding="async" />;
 }

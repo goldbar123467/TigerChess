@@ -19,95 +19,97 @@ Function beats flair. Nothing decorative may compete with the board.
 ## 2. Banned (anti-patterns we avoid)
 
 From the brief, `frontend-design`, Impeccable's craft floor and its detector rules
-(`impeccable detect --list-rules`):
+(`impeccable detect --list-rules`).
+
+**Revised for the dark theme.** The teacher later asked for the school logo's colors, a
+shadcn and "web3" look, and dark mode instead of white. That request overrides the first
+version's bans on gradients, glows, glass and the eyebrow label, so those rows now say how
+far each is allowed to go. The accessibility floor (section 5) did not move.
 
 | Don't | Why / what to do instead |
 |---|---|
 | Generic fonts: Inter, Roboto, Arial, system-ui stacks as the voice; also Fraunces, Playfair, Space Grotesk, DM Sans, Plus Jakarta, Outfit, IBM Plex | Use our self-hosted Atkinson Hyperlegible Next / Mono (OFL). Fallbacks exist only for the first paint. |
 | Font CDNs or any third-party request | Fonts ship from `/assets` via `@fontsource`. No Google Fonts link, no analytics, no remote images. |
-| Purple-to-blue (or any) decorative gradients, gradient text, radial "halo" glows | Solid fills from the palette. Emphasis comes from weight and size. |
-| Glassmorphism, backdrop blur as decoration | Opaque surfaces. A modal scrim is a flat translucent navy, not a blur. |
-| Every button styled as primary | One primary (orange) per view. Secondary is outlined navy. Tertiary is a text button. Destructive is red text until confirmed. |
+| Gradients and glows in any color but the logo's; purple, rainbow or neon gradients | Only the logo's blue and orange glow. Gradients are limited to: the two page glows, the blue `--selected` fill, the orange primary button, the champion banner, and gradient text at display size (the home question only). |
+| Glass everywhere, blur on cards | Glass (`backdrop-filter`) only on the sticky header and a 3px blur on the dialog scrim. Many blurred layers are slow on Chromebooks; cards stay opaque. |
+| Every button styled as primary | One primary (orange) per view. Secondary is outlined (`--input` border). Tertiary is ghost text. Destructive is red text until confirmed. |
 | Bouncy or elastic easing, springy overshoot | `cubic-bezier(0.16, 1, 0.3, 1)` (ease-out-expo) for arrivals, linear for clocks. 120–250 ms. |
 | Cards inside cards | A panel holds rows and dividers, never another bordered box. |
 | The same spacing everywhere | 4px-based scale with tight groups (4/8) and generous gaps between groups (24/40). More space above a heading than below it. |
-| Kicker / eyebrow labels above headings; ALL-CAPS tracked labels | Headings speak for themselves. Labels are sentence case. |
+| Kicker / eyebrow labels above headings; ALL-CAPS tracked labels | One eyebrow, on the home hero ("IMSA West · Chess club", mono, periwinkle). Everywhere else headings speak for themselves and labels are sentence case. |
 | Numbered markers (01 / 02 / 03) unless the content is a real sequence | Only the create-tournament wizard uses step numbers, because it is a sequence. |
 | Side-stripe accents (a colored bar down one side of a rounded box) | Full border, tint, or a leading icon. |
-| Hard offset shadows, glowing colored shadows, the "hairline border + wide shadow" card | Flat by default. One soft shadow (`0 2px 8px rgb(14 42 82 / .14)`) only for things that float: menus, the promotion picker, dialogs. |
-| Icon tile stacked above every heading; emoji or Unicode glyphs as icons | Lucide SVG icons (one stroke weight, 2px) beside the label, never in their own tile. Chess pieces are the cburnett SVGs. |
-| Cream/beige "tasteful" background; near-black with one neon accent | Cool white paper tinted toward our blue. |
+| Hard offset shadows; glows on text; glow on everything | Glows mark state, not decoration: the primary button, a selected choice, the running clock, the board, the champion, the primary home card. A deep soft shadow only for things that float (menus, dialogs). |
+| Icon tile stacked above every heading; emoji or Unicode glyphs as icons | Lucide SVG icons (one stroke weight, 2px) beside the label. Icon tiles only on the three home choices, beside the label, not above it. Chess pieces are the cburnett SVGs. |
+| Cream/beige "tasteful" background; pure black or neutral grey with an unrelated neon accent | A deep navy page (`#060A17`) pulled toward the logo blue, with the logo's orange as the one action color. |
 | Marketing buzzwords, filler copy, "→" glued to button text | Plain verbs a first grader understands: "Play", "Resign", "Enter result". |
 | Free-text chat, avatars from the internet | Preset icons only. No chat anywhere. |
 | Modals as a first thought | Inline where possible. Dialogs only for: promotion choice, game over, confirming resign / abort / delete, entering a result. |
 | Color-only meaning | Every state also has a word or an icon (e.g. "Low time" text beside the red clock). |
 
-## 3. Direction: "The puzzle-book diagram"
+## 3. Direction: "Night club"
 
-Impeccable concept roll: `seed:b6886ff4c2eb313d`, operate mode, **degraded** (telemetry off,
-so no catalog challengers and no quality-bar boards; no decision page was served because the
-brief forbids stopping for questions). Assigned candidate 6 of the grounded list below.
+Chosen by the teacher's request: the school logo (royal blue `#0033A1`, periwinkle
+`#95ABD6`, orange `#FF6C0E`), a shadcn and web3 look, and dark mode.
 
-**Grounded list, ordered by resonance** (the audience's world, not the tools they use):
-1. The scholastic tournament wall chart and carbonless scoresheet pinned in the cafeteria.
-2. The green-and-buff roll-up vinyl tournament board in its canvas bag.
-3. Varsity athletics in blue and orange: gym banners, pennants, letter jackets.
-4. Field Day ribbons and medals.
-5. The classroom bulletin board: construction paper, die-cut letters, scalloped borders.
-6. **Printed chess primers and puzzle books: two-color printing, framed diagrams with
-   coordinates in the margin, a caption under each diagram ("White to move").**
-7. The science-fair trifold and the composition notebook.
+**THESIS.** The chess club after dark: the logo's blue and orange glowing on a deep navy
+page, with the boards lit up like the one bright thing in the room. Components follow
+shadcn/ui's habits (semantic tokens, outline and ghost buttons, rounded-full badges, a
+muted tab track, 10–14px radii), and the web3 part is light: two soft glows, a faint grid,
+a glass header, glowing primary buttons and one gradient headline.
 
-**THESIS.** Every board reads like a diagram in a good chess primer for kids: a heavy ink
-frame, coordinates set outside the frame in the margin, and a plain-words caption underneath
-that says whose turn it is and what just happened. The category default (dark gray app chrome
-with a green board and a sidebar of tiny controls) is refused.
+**OWN-WORLD.** The logo decides every color: blue for "selected" and "running", orange
+for "press this" and "focus", periwinkle for edges and the eyebrow. The logo itself sits in
+the header, on the home hero and in projector mode. Type stays Atkinson Hyperlegible Next
+and Mono (made by the Braille Institute so letters can't be confused), set heavier (800)
+for titles so they hold up on the dark page.
 
-**OWN-WORLD.** Two-color schoolbook printing on white paper: deep "ink" navy for type, rules
-and the app header; school orange as the second ink, used like a highlighter for the one thing
-to press and the last move played. Paper is a cool white, never cream. Type is Atkinson
-Hyperlegible Next (made by the Braille Institute so letters can't be confused), with its Mono
-sibling for clocks, move numbers and ratings. Corners are small (4px for controls, 2px for the
-board frame). Flat surfaces, rules instead of boxes.
+**KEPT FROM THE FIRST DIRECTION ("The puzzle-book diagram").** The board is still a
+light diagram in a frame, with coordinates in the margin and a plain-words caption
+underneath ("White to move", "Checkmate. White wins."). That caption is still the
+signature, and the board stays light on purpose: black pieces must never sit on a dark
+square of a dark page.
 
-**STORY.** A kid opens the site, taps one of three big choices, and is playing in two taps.
-The caption under the board always answers "whose turn is it?" in words. The teacher opens
-Tournaments, builds a bracket, and projects it; every match card says who plays whom and
-what to press next.
+**STORY.** A kid opens the site, sees the school logo and "Ready for a game?", taps the
+glowing orange card, and is playing in two taps. The caption under the board always says
+whose turn it is. The teacher opens Tournaments, builds a bracket, and projects it on the
+dark projector view, where the orange "Next up" line is the brightest thing on the wall.
 
-**FIRST VIEWPORT** (home, 1366×768). Navy header bar: "IMSA West Chess" at left, the current
-player (icon + name, tap to switch) at right. Below, left-aligned at a 640px measure: the
-heading "What do you want to play?", then three full-width choice buttons stacked
-vertically (96px tall): Play the Computer (orange, primary), Play a Friend, Tournaments
-(both outlined navy). Right column: "Who's playing?" list of guest profiles and the board,
-piece and sound settings. Footer: "Source code" link and the license line.
+**FIRST VIEWPORT** (home, 1366×768). Glass header: logo and "IMSA West Chess" at left,
+nav in the middle, the player chip at right. The hero: the large logo, the mono eyebrow
+"IMSA WEST · CHESS CLUB", and the gradient headline. Below, three 96px choice cards:
+Play the Computer (orange tile, orange edge and glow, primary), Play a Friend,
+Tournaments. Then "Who's playing?" and recent games. Footer: "Source code" link and the
+license line.
 
-**FORM.** Operate surface, code-led. Candidate 6 of 7 in the list above. `seed:b6886ff4c2eb313d`.
-The signature move is the **diagram caption**: a caption strip set under every board in the
-app (game, review, home preview) that reads like a puzzle-book caption ("White to move",
-"Black is in check", "Checkmate. White wins.") in large type. It is functional first.
-
-**FINISH.** unreviewed and undocumented is unfinished; this build ends with the finish review,
-the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+**FINISH.** The retheme was checked with the same audit script and by eye at both sizes
+(section 7, "Dark retheme pass"), and `npm run contrast` checks every token pair.
 
 ## 4. Board rules (non-negotiable)
 
 - The board stays classic: square grid, standard piece shapes (cburnett), no skew, no 3D,
   no textures that reduce contrast. Light and dark squares stay distinguishable in grayscale.
-- Two themes: **School** (pale blue / mid blue squares) and **Classic** (Lichess-style
-  brown). Both must keep pieces readable; white pieces have a dark outline.
-- Highlights: last move in translucent orange; selected square in translucent navy;
-  legal-move dots in dark translucent navy; check in chessground's red radial.
+- Two themes: **School** (`#DCE4F6` / `#8399D2`, from the logo's periwinkle) and
+  **Classic** (Lichess-style brown). Both must keep pieces readable; white pieces have a
+  dark outline.
+- **The board stays light on the dark page.** Anything showing pieces off the board does
+  too: captured pieces sit on a light pill, and the promotion picker has light buttons.
+- Highlights: last move in translucent logo orange; selected square in translucent logo
+  blue; legal-move dots in dark translucent navy; the keyboard cursor is an orange inner
+  ring; check in chessground's red radial.
 - Coordinates are always on (outside-style), sized at least 11px.
 - The board is the largest thing on the game screen at every supported size.
 
 ## 5. Accessibility floor
 
 - Text contrast ≥ 4.5:1 (≥ 3:1 for 24px+ or 19px bold); controls and focus rings ≥ 3:1.
-- Visible focus everywhere, never removed: a 3px **navy** outline with a 2px offset on light
-  surfaces, and a 3px **orange** outline on the navy header. (The first plan was an orange
-  ring everywhere, but orange on white paper measured only 2.4:1, below the 3:1 needed for
-  a focus indicator. Navy measures 13.9:1, and orange on navy measures 5.8:1.)
+- Visible focus everywhere, never removed: **one 3px orange outline** (`--ring`) with a
+  2px offset, on every surface. It measures 7.0:1 on the page and 6.1:1 in dialogs.
+  (On the first, white theme orange measured only 2.4:1, so focus was navy there. The dark
+  page is what makes the single orange ring possible.)
+- Glows, glass and gradients never carry meaning alone and never sit under small text
+  in a way that drops it below 4.5:1: contrast is checked against the solid tokens, and the
+  glows only lighten the page a little.
 - Tap targets ≥ 44×44px; the main choices are 96px tall.
 - Keyboard play: a move can be typed in algebraic notation (e.g. `e4`, `Nf3`) or chosen
   square-by-square with the arrow keys on the board.
@@ -119,8 +121,9 @@ the verdict, DESIGN.md, and every shipping raster carrying its provenance.
 
 One authored moment: the game-over caption swap (the caption strip changes color and the
 result slides in 8px with ease-out-expo, 250 ms). Everything else is feedback only:
-button press (100 ms), dialog open (180 ms fade + 8px rise), piece moves (chessground's own
-200 ms animation). No page-load sequences, no hover lifts on lists.
+button press (100 ms, 1px down), dialog open (180 ms fade + 8px rise), piece moves
+(chessground's own 200 ms animation), and glows that brighten on hover (160 ms). No
+page-load sequences, no hover lifts, no animated glows.
 
 ## 7. Impeccable audit and polish results
 
@@ -144,7 +147,7 @@ session instead, in Impeccable's form (five dimensions scored 0–4, findings P0
 | 2 | Performance | 3 | Heavy screens load on demand; Stockfish (1.8 MB wasm) loads only for its levels. The main chunk is still 175 KB gzipped (O4). |
 | 3 | Theming | 3 | One token set drives our CSS and both third-party viewers. pgn-viewer's global chessground CSS broke our board (F1, fixed); its in-board coordinates stay small (O2). |
 | 4 | Responsive design | 3 | Both target sizes work with no sideways scroll. In portrait the clocks sit under the board. Phones are not a target. |
-| 5 | Anti-patterns | 4 | None of the banned patterns in section 2: no gradients, glass, emoji icons, card soup or hover lifts. |
+| 5 | Anti-patterns | 4 | None of the banned patterns in section 2 (as revised for the dark theme): glows only in the logo's colors, glass only on the header and scrim, no emoji icons, card soup or hover lifts. |
 | **Total** | | **16/20** | **Good** |
 
 Findings: P0 0, P1 2, P2 4, P3 9 (5 of them fixed, 4 accepted). Every P1 and P2 is fixed.
@@ -170,9 +173,28 @@ Findings: P0 0, P1 2, P2 4, P3 9 (5 of them fixed, 4 accepted). Every P1 and P2 
 | ID | Sev | What | Why it stays |
 |---|---|---|---|
 | O1 | P3 | Bracket match boxes are about 85×29px when a 13-player bracket is fitted to 1366×768. | The bracket zooms (toolbar buttons and + / − keys) and every match is also a full-size card in the Matches tab. |
-| O2 | P3 | The review board's coordinates sit inside the corner squares (12px). | pgn-viewer's own layout. The game screen has full-size coordinates in the margin. |
+| O2 | P3 | The review board's coordinates sit inside the edge squares (12px, dark ink since the dark retheme, D5). | pgn-viewer's own layout. The game screen has full-size coordinates in the margin. |
 | O3 | P3 | Wizard step numbers use the mono font ("1 ."), which reads a little spaced. | Cosmetic; consistent with numerals elsewhere. |
 | O4 | P3 | The main JS chunk is 574 KB (175 KB gzipped). | Chessground, chessops and Radix are on the first screen. Splitting per route is in FUTURE.md. |
+
+### Dark retheme pass
+
+After the switch to the dark logo theme, the same audit script ran again on the production
+build at 1366×768 and 768×1024 (every route and every sample tournament tab), and every
+screenshot was looked at again: no sideways overflow, no text below 4.5:1, no console
+errors. Live games were also played at both sizes. What it found:
+
+| ID | Sev | Where | What was wrong | Fix |
+|---|---|---|---|---|
+| D1 | P1 | Game screen | Rounding the board frame with `overflow: hidden` cut off the coordinates, which sit outside it. | No clipping; the board itself gets the rounded corners. |
+| D2 | P1 | Game screen | The header grew to 64px and became sticky, and a game opened part-way down the page, with the top of the board under the header. | The board-size hook uses a `HEADER = 64` constant, and every route change scrolls to the top. |
+| D3 | P1 | Live game at 768×1024 | "· to move" widened the clock columns past the screen, cutting off the clock and Resign. | `minmax(0, 1fr)` columns and `min-width: 0` on the player bars. |
+| D4 | P2 | Game screen | Captured black pieces would vanish on the dark page (caught while building the theme). | Captured pieces sit on a light pill. |
+| D5 | P2 | Review | pgn-viewer's in-board coordinates alternate grey and faint white; on its left edge the white ones fell on light squares. | One dark ink (6.6:1 and 14.6:1), added to the contrast script. |
+| D6 | P3 | Champion banner | The champion's blue avatar blended into the blue banner. | A white disc with an orange ring. |
+
+The switches' 52×30 track and Radix's hidden radio inputs are reported again; they are
+the known F9 and false positives below.
 
 ### False positives
 
@@ -189,7 +211,11 @@ block of `src/ui/theme/app.css` and checks every pair the design uses against WC
 with code 1 if any pair falls short, so a token change that breaks contrast is caught.
 The ratios quoted in DESIGN.md and on the `/styleguide` page come from it.
 
-Pairs checked: ink, ink-muted, blue, success, danger and orange-ink text on paper; ink and
-ink-muted on panel; ink on blue-tint and on orange (the primary button); white on danger;
-paper on ink (header, caption strip); rule-strong borders on paper (3:1); the navy focus
-ring on paper and the orange focus ring on the navy header (3:1).
+Pairs checked: foreground on background, card and card-raised; muted-foreground on
+background, card and muted; link and accent (periwinkle) on the page; dark text on the
+orange primary; orange text on the page; white on the logo blue and on its brighter end;
+success on card; destructive on the page; white on solid red; `--input` borders on the
+page (3:1); periwinkle on logo blue (3:1); the orange focus ring on the page and in
+dialogs (3:1); and the review board's dark coordinates on both square colors. The script
+follows `var(--x)` aliases, so `--primary: var(--logo-orange)` is checked as the hex it
+stands for.

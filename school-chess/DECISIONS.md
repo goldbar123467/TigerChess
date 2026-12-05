@@ -50,6 +50,11 @@ the matching code is easy to find from the note.
   Those are the most readable sets in lila whose licenses work with GPL-3.0.
 - **Board themes:** "School" (our own blue squares) and "Classic" (chessground's own
   brown board, GPL-3.0).
+- **The school logo is not GPL.** The teacher supplied it; it is the school's trademark,
+  used with its permission. It is cut to a circle with transparent corners (the original
+  had white corners, which would show on the dark page) and shipped as two WebP sizes
+  (34 KB and 15 KB) plus a PNG favicon and a home-screen icon. THIRD_PARTY.md and the About
+  page say it is not covered by the GPL. The old SVG knight favicon was removed.
 
 ## Chess rules
 
@@ -173,11 +178,58 @@ the matching code is easy to find from the note.
   design guidance and the site to no outside services, so the audit was done in this
   session with our own Playwright checks and a review of every screenshot. Results:
   DESIGN-RULES.md §7.
-- **Focus ring is navy on light surfaces and orange on the navy header.** Orange on white
-  paper measured 2.4:1, below the 3:1 a focus indicator needs (DESIGN-RULES.md §5).
+- **Focus ring (first, light theme): navy on light surfaces, orange on the navy header.**
+  Orange on white paper measured 2.4:1, below the 3:1 a focus indicator needs. Superseded
+  by the dark theme below, where one orange ring passes everywhere.
 - **Design skills are not committed.** The Impeccable and frontend-design skill files
   (`.claude/`) and Impeccable's working folder (`.impeccable/`) are development tools with
   their own licenses, so they are git-ignored. `skills-lock.json` records the
   frontend-design version that was used.
 - **A variant names its own win.** `Variant.winWords` ("King reached the center") is copied
   onto the finished game, so a new variant does not need a change to the caption code.
+
+## Dark theme from the school logo
+
+The teacher sent the school logo and asked for its colors, a "shadcn and web3" look, and
+dark mode instead of white. That request replaces the first direction's light page and
+its bans on gradients, glows and glass (DESIGN-RULES.md §2 and §3 say how far each now
+goes). Assumptions made while doing it:
+
+- **"shadcn" means its look and token system, not its toolchain.** shadcn/ui is a set of
+  copy-in React components built on Radix and Tailwind. This project already uses Radix
+  primitives and plain CSS, so the look was rebuilt with shadcn's semantic token names
+  (`--background`, `--foreground`, `--card`, `--muted`, `--primary`, `--ring`, ...) and
+  its component habits (outline and ghost buttons, rounded-full badges, a muted tab track,
+  10–14px radii). No Tailwind, no shadcn CLI, no new dependencies, and no change to any
+  component's behavior.
+- **"web3" means a light touch.** Two soft glows behind the page (logo blue and orange), a
+  faint grid that fades out, a glass header, glowing primary buttons, and gradient text
+  for the home headline only. No crypto imagery, no wallets, no animated gradients, no
+  neon outside the logo's colors.
+- **Colors come from the logo**: royal blue `#0033A1` (selected and running states),
+  periwinkle `#95ABD6` (edges and the eyebrow label) and orange `#FF6C0E` (the one primary
+  action, the focus ring, the last move). The page is a deep navy `#060A17`, not black,
+  so it belongs with the logo blue.
+- **Text colors were tuned for the dark page**, not taken straight from the logo: the
+  secondary text is `#93A0C4` (7.6:1), links `#B4C6F2` (11.6:1), and control borders
+  `#5464A0` (3.5:1). `npm run contrast` checks 21 pairs, and follows `var()` aliases.
+- **Boards stay light.** Black pieces on a dark square of a dark page would be hard to see
+  for young players, so the School board uses light periwinkle squares (`#DCE4F6` /
+  `#8399D2`) in a dark glowing frame. Captured pieces and the promotion choices also sit on
+  light backgrounds.
+- **One orange focus ring everywhere.** It measures 7.0:1 on the page and 6.1:1 in
+  dialogs, so the light theme's two-color focus rule is no longer needed.
+- **Glass only where it is cheap.** `backdrop-filter` blurs are slow on low-end
+  Chromebooks, so only the sticky header (14px) and the dialog scrim (3px) use one. The page
+  glows are fixed gradient layers with no blur filter.
+- **The header is 64px and sticky** (it was 56px and scrolled away). The game screen's
+  board-size hook reads a `HEADER = 64` constant, and every route change now scrolls to the
+  top, so the header never covers the board.
+- **Atkinson Hyperlegible stays.** shadcn's default font is Geist or Inter, but Atkinson was
+  chosen for young readers (letters that can't be confused) and is already self-hosted.
+  Titles are set at weight 800 so they hold on the dark page.
+- **Printing stays light.** The print style switches every token back to black on white
+  and drops the glows, so placements print cleanly and use little ink.
+- **`color-scheme: dark`** and a dark `theme-color` are set, so native scrollbars and form
+  controls match. There is no light/dark toggle: the request was "make it dark mode", and
+  one theme keeps the CSS simple.
